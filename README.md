@@ -1,5 +1,9 @@
 [![Matrix](https://img.shields.io/matrix/indimail:matrix.org.svg)](https://matrix.to/#/#indimail:matrix.org)
 
+**CodeQL Status**
+
+[![CodeQL](https://github.com/indimail/libqmail/actions/workflows/codeql.yml/badge.svg)](https://github.com/indimail/libqmail/actions/workflows/codeql.yml)
+
 **Compilation Status (from Github Actions)**
 
 [![libqmail Ubuntu, Mac OSX](https://github.com/indimail/libqmail/actions/workflows/libqmail-c-cpp.yml/badge.svg)](https://github.com/indimail/libqmail/actions/workflows/libqmail-c-cpp.yml)
