@@ -1,5 +1,8 @@
 /*
  * $Log: error.c,v $
+ * Revision 1.14  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.13  2025-05-06 22:19:14+05:30  Cprogrammer
  * added error_invalid for EINVAL
  *
@@ -227,7 +230,7 @@ EINVAL;
 void
 getversion_error_c()
 {
-	const char     *x = "$Id: error.c,v 1.13 2025-05-06 22:19:14+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: error.c,v 1.14 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,8 @@
 /*
  * $Log: fmt_tofrom_array.c,v $
+ * Revision 1.1  2026-11-13 21:23:24+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.1  2020-09-30 09:16:27+05:30  Cprogrammer
  * Initial revision
  *
@@ -28,7 +31,7 @@ fmt_tofrom_array(size_t (*func)(char *, const char *, size_t), array * dest, arr
 void
 getversion_fmt_tofrom_array_c()
 {
-	const char     *x = "$Id: fmt_tofrom_array.c,v 1.1 2020-09-30 09:16:27+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: fmt_tofrom_array.c,v 1.1 2026-11-13 21:23:24+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

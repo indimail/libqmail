@@ -1,5 +1,8 @@
 /*
  * $Log: mess822.h,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:54+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -18,7 +21,7 @@
 #include "stralloc.h"
 #include "caltime.h"
 
-#define MESS822_HEADER { {0} }
+#define MESS822_HEADER { {0}, 0 }
 
 typedef struct
 {
@@ -45,7 +48,7 @@ typedef struct
 int             mess822_quoteplus(stralloc *, const char *, const char *);
 int             mess822_quote(stralloc *, const char *, const char *);
 int             mess822_quotelist(stralloc *, stralloc *);
-int             mess822_fold(stralloc *, stralloc *, const char *, int);
+int             mess822_fold(stralloc *, stralloc *, const char *, unsigned int);
 int             mess822_date(stralloc *, mess822_time *);
 int             mess822_token(stralloc *, const char *);
 int             mess822_addrlist(stralloc *, const char *);

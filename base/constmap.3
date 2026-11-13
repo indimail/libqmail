@@ -4,11 +4,11 @@ constmap \- create, search constant search maps
 .SH SYNTAX
 .B #include <constmap.h>
 
-int \fBconstmap_init\fP(struct constmap *\fIcm\fR, char *\fIstr\fR, int \fIsize\fR, int \fIdelimiter\fR);
+int         \fBconstmap_init\fP(struct constmap *\fIcm\fR, char *\fIstr\fR, int \fIsize\fR, int \fIdelimiter\fR);
 .br
-int \fBconstmap\fP(struct constmap *\fIcm\fR, char *\fIstr\fR, int \fIlen\fR);
+const char *\fBconstmap\fP(struct constmap *\fIcm\fR, char *\fIstr\fR, int \fIlen\fR);
 .br
-int \fBconstmap_free\fP(struct constmap *\fIcm\fR);
+int         \fBconstmap_free\fP(struct constmap *\fIcm\fR);
 
 .SH DESCRIPTION
 

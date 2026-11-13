@@ -1,5 +1,5 @@
 /*
- * $Id: scan_short.c,v 1.1 2024-05-27 08:01:13+05:30 Cprogrammer Exp mbhangui $
+ * $Id: scan_short.c,v 1.2 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
  */
 #include "scan.h"
 
@@ -48,13 +48,16 @@ scan_short(register const char *s, register short *i)
 void
 getversion_scan_short_c()
 {
-	const char     *x = "$Id: scan_short.c,v 1.1 2024-05-27 08:01:13+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: scan_short.c,v 1.2 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*
  * $Log: scan_short.c,v $
+ * Revision 1.2  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.1  2024-05-27 08:01:13+05:30  Cprogrammer
  * Initial revision
  *

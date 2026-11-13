@@ -1,5 +1,8 @@
 /*
  * $Log: constmap.c,v $
+ * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.7  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -70,7 +73,7 @@ static int      delimiter = ':';
 int
 constmap_init(struct constmap *cm, const char *s, int len, int splitchar)
 {
-	unsigned int    i, j, k, t, pos;
+	int             i, j, k, t, pos;
 	constmap_hash   h;
 	struct constmap_entry *e;
 
@@ -178,7 +181,7 @@ constmap_free(struct constmap *cm)
 void
 getversion_constmap_c()
 {
-	const char     *x = "$Id: constmap.c,v 1.7 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: constmap.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,8 @@
 /*
  * $Log: tcpbind.c,v $
+ * Revision 1.5  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2024-05-09 23:49:23+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -15,7 +18,7 @@
  */
 
 #ifndef	lint
-static char     sccsid[] = "$Id: tcpbind.c,v 1.4 2024-05-09 23:49:23+05:30 mbhangui Exp mbhangui $";
+static char     sccsid[] = "$Id: tcpbind.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 #endif
 
 #ifdef HAVE_CONFIG_H
@@ -184,7 +187,7 @@ tcpbind(char *hostname, char *servicename, int backlog)
 void
 getversion_tcpbind_c()
 {
-	const char     *x = "$Id: tcpbind.c,v 1.4 2024-05-09 23:49:23+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: tcpbind.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

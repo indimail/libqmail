@@ -1,5 +1,8 @@
 /*
  * $Log: alloc_re.c,v $
+ * Revision 1.11  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.10  2025-01-21 22:18:34+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -47,7 +50,7 @@ alloc_re(void **x, unsigned int old_size, unsigned int new_size)
 void
 getversion_alloc_re_c()
 {
-	const char     *x = "$Id: alloc_re.c,v 1.10 2025-01-21 22:18:34+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: alloc_re.c,v 1.11 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

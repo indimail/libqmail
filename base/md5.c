@@ -1,5 +1,8 @@
 /*
  * $Log: md5.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -349,10 +352,6 @@ static void MD5_memset (POINTER output, int value, unsigned int len)
 void
 getversion_md5_c()
 {
-	const char     *x = "$Id: md5.c,v 1.6 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
-#ifndef lint
-	x=sccsidmd5h;
-	x=sccsidglobalh;
-#endif
-	x++;
+	const char     *x = "$Id: md5.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
+	(void) x;
 }

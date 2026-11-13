@@ -1,5 +1,8 @@
 /*
  * $Log: cdb.c,v $
+ * Revision 1.6  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -55,7 +58,7 @@ cdb_init(struct cdb *c, int fd)
 	if (fstat(fd, &st) == 0)
 		if (st.st_size <= 0xffffffff) {
 			x = mmap(0, st.st_size, PROT_READ, MAP_SHARED, fd, 0);
-			if (x + 1) {
+			if (x != MAP_FAILED ) {
 				/*- on error, the value MAP_FAILED (that is, (void *) -1) is returned */
 				c->size = st.st_size;
 				c->map = x;
@@ -101,7 +104,7 @@ match(struct cdb *c, const char *key, unsigned int len, uint32 pos)
 
 	while (len > 0) {
 		n = sizeof buf;
-		if (n > len)
+		if (n > (int) len)
 			n = len;
 		if (cdb_read(c, buf, n, pos) == -1)
 			return -1;
@@ -176,7 +179,7 @@ cdb_find(struct cdb *c, const char *key, unsigned int len)
 void
 getversion_cdb_c()
 {
-	const char     *x = "$Id: cdb.c,v 1.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: cdb.c,v 1.6 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,8 @@
 /*
  * $Log: getEnvConfig.c,v $
+ * Revision 1.4  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -20,6 +23,18 @@ getEnvConfigStr(char **source, const char *envname, char *defaultValue)
 {
 	if (!(*source = env_get(envname)))
 		*source = defaultValue;
+	return;
+}
+
+void
+getEnvConfiguInt(unsigned int *source, const char *envname, unsigned int defaultValue)
+{
+	char           *value;
+
+	if (!(value = env_get(envname)))
+		*source = defaultValue;
+	else
+		scan_uint(value, source);
 	return;
 }
 
@@ -74,7 +89,7 @@ getEnvConfigDouble(double *source, const char *envname, double defaultValue)
 void
 getversion_getEnvConfig_c()
 {
-	const char     *x = "$Id: getEnvConfig.c,v 1.3 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: getEnvConfig.c,v 1.4 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

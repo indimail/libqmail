@@ -1,5 +1,8 @@
 /*
  * $Log: cdbmake_add.c,v $
+ * Revision 1.11  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.10  2024-05-12 00:10:20+05:30  mbhangui
  * fix function prototypes
  *
@@ -127,7 +130,7 @@ cdbmake_throw(struct cdbmake *cdbm, uint32 pos, int b)
 void
 getversion_cdbmake_add_c()
 {
-	const char     *x = "$Id: cdbmake_add.c,v 1.10 2024-05-12 00:10:20+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: cdbmake_add.c,v 1.11 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

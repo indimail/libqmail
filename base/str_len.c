@@ -1,5 +1,8 @@
 /*
  * $Log: str_len.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -43,7 +46,7 @@ str_len(register const char *s)
 void
 getversion_str_len_c()
 {
-	const char     *x = "$Id: str_len.c,v 1.6 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: str_len.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

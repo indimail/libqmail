@@ -1,5 +1,8 @@
 /*
  * $Log: replacestr.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -22,10 +25,6 @@
 #include <stralloc.h>
 #include <strerr.h>
 #include <str.h>
-
-#ifndef	lint
-const char      sccsid[] = "$Id: replacestr.c,v 1.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
-#endif
 
 /*-
  * returns 0 if search string ch not found
@@ -69,4 +68,11 @@ replacestr(const char *str, const char *ch, const char *rch, stralloc *buf)
 		return (-1);
 	buf->len--;
 	return (cnt);
+}
+
+void
+getversion_replacestr_c()
+{
+	const char      x[] = "$Id: replacestr.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
+	(void) x;
 }

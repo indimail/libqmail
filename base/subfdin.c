@@ -1,5 +1,8 @@
 /*
  * $Log: subfdin.c,v $
+ * Revision 1.9  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.8  2025-01-21 22:20:29+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -41,7 +44,7 @@ substdio       *subfdin = &it;
 void
 getversion_subfdin_c()
 {
-	const char     *x = "$Id: subfdin.c,v 1.8 2025-01-21 22:20:29+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: subfdin.c,v 1.9 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

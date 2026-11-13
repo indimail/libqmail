@@ -1,5 +1,8 @@
 /*
  * $Log: rewritehost.c,v $
+ * Revision 1.5  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -24,9 +27,8 @@ static stralloc work = { 0 };
 static int
 doit(char *rule)
 {
-	int             colon;
 	char            ch;
-	int             prefixlen;
+	unsigned int    colon, prefixlen;
 
 	ch = *rule++;
 	if ((ch != '?') && (ch != '=') && (ch != '*') && (ch != '-'))
@@ -64,8 +66,7 @@ doit(char *rule)
 static int
 appendwork(stralloc *out, stralloc *rules)
 {
-	int             i;
-	int             j;
+	unsigned int    i, j;
 
 	for (j = i = 0; j < rules->len; ++j)
 		if (!rules->s[j]) {
@@ -79,7 +80,7 @@ appendwork(stralloc *out, stralloc *rules)
 static int
 appendaddr(stralloc *out, char *in, unsigned int len, stralloc *rules)
 {
-	int             at;
+	unsigned int    at;
 
 	at = byte_chr(in, len, '@');
 	if (!at)
@@ -117,8 +118,7 @@ rewritehost_addr(stralloc *out, char *in, unsigned int len, stralloc *rules)
 int
 rewritehost_list(stralloc *out, char *in, unsigned int len, stralloc *rules)
 {
-	int             i;
-	int             j;
+	unsigned int    i, j;
 
 	if (!stralloc_copys(out, ""))
 		return 0;
@@ -142,7 +142,7 @@ rewritehost_list(stralloc *out, char *in, unsigned int len, stralloc *rules)
 void
 getversion_rewritehost_c()
 {
-	const char     *x = "$Id: rewritehost.c,v 1.4 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: rewritehost.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

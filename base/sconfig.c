@@ -1,5 +1,8 @@
 /*
  * $Log: sconfig.c,v $
+ * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.7  2025-01-21 22:19:42+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -67,7 +70,7 @@ config_env(config_str *c, const char *s)
 static void
 process(stralloc *sa)
 {
-	int             i;
+	unsigned int    i;
 
 	while (sa->len > 0) {
 		switch (sa->s[sa->len - 1])
@@ -156,7 +159,7 @@ config_readfile(config_str *c, const char *fn)
 void
 getversion_sconfig_c()
 {
-	const char     *x = "$Id: sconfig.c,v 1.7 2025-01-21 22:19:42+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: sconfig.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,8 @@
 /*
  * $Log: sig.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2025-01-21 22:20:00+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -38,7 +41,7 @@ void            (*sig_ignorehandler) (int) = SIG_IGN;
 void
 getversion_sig_c()
 {
-	const char     *x = "$Id: sig.c,v 1.5 2025-01-21 22:20:00+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: sig.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

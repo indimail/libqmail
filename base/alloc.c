@@ -1,5 +1,8 @@
 /*
  * $Log: alloc.c,v $
+ * Revision 1.11  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.10  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -76,7 +79,7 @@ alloc_free(char *x)
 void
 getversion_alloc_c()
 {
-	const char     *x = "$Id: alloc.c,v 1.10 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: alloc.c,v 1.11 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

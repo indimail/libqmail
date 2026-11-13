@@ -1,5 +1,8 @@
 /*
  * $Log: iopause.c,v $
+ * Revision 1.3  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.2  2020-08-03 17:58:55+05:30  Cprogrammer
  * fixed formatting
  *
@@ -17,7 +20,7 @@ iopause(iopause_fd *x, unsigned int len, struct taia *deadline, struct taia *sta
 	struct taia     t;
 	int             millisecs;
 	double          d;
-	int             i;
+	unsigned int    i;
 
 	if (taia_less(deadline, stamp))
 		millisecs = 0;

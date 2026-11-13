@@ -1,5 +1,8 @@
 /*
  * $Log: mess822_quote.c,v $
+ * Revision 1.5  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -17,9 +20,9 @@
 #include "str.h"
 
 static int
-needquote(const char *buf, int len)
+needquote(const char *buf, unsigned int len)
 {
-	int             i;
+	unsigned int    i;
 	char            ch;
 
 	if (!len)
@@ -91,7 +94,7 @@ doit(stralloc *out, const char *buf, int len, const char *pre, const char *post)
 int
 mess822_quoteplus(stralloc *out, const char *addr, const char *comment)
 {
-	int             i;
+	unsigned int    i;
 	const char     *quote;
 	int             flagempty;
 	int             flagbracket;
@@ -148,8 +151,7 @@ mess822_quote(stralloc *out, const char *addr, const char *comment)
 int
 mess822_quotelist(stralloc *out, stralloc *in)
 {
-	int             i;
-	int             j;
+	unsigned int    i, j;
 	int             comment;
 
 	if (!stralloc_copys(out, ""))
@@ -190,7 +192,7 @@ mess822_quotelist(stralloc *out, stralloc *in)
 void
 getversion_mess822_quote_c()
 {
-	const char     *x = "$Id: mess822_quote.c,v 1.4 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: mess822_quote.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

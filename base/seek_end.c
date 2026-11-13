@@ -1,5 +1,8 @@
 /*
  * $Log: seek_end.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -30,7 +33,7 @@ seek_end(int fd)
 void
 getversion_seek_end_c()
 {
-	const char     *x = "$Id: seek_end.c,v 1.6 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: seek_end.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

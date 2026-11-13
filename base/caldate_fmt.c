@@ -1,5 +1,8 @@
 /*
  * $Log: caldate_fmt.c,v $
+ * Revision 1.5  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -61,7 +64,7 @@ caldate_fmt(char *s, struct caldate *cd)
 void
 getversion_caldate_fmt_c()
 {
-	const char     *x = "$Id: caldate_fmt.c,v 1.4 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: caldate_fmt.c,v 1.5 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

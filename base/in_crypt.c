@@ -1,5 +1,8 @@
 /*
  * $Log: in_crypt.c,v $
+ * Revision 1.4  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -58,7 +61,7 @@ in_crypt(const char *pw, const char *salt)
 void
 getversion_in_crypt_c()
 {
-	const char     *x = "$Id: in_crypt.c,v 1.3 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: in_crypt.c,v 1.4 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -146,6 +146,7 @@ done
 %attr(644,root,root)                    %{_prefix}/include/qmail/cdbmss.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/check_domain.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/coe.h
+%attr(644,root,root)                    %{_prefix}/include/qmail/closefd.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/commands.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/constmap.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/date822fmt.h

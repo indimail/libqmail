@@ -1,5 +1,8 @@
 /*
  * $Log: evaluate.c,v $
+ * Revision 2.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 2.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -172,7 +175,8 @@ int
 tokenize(struct memh *mh, char **string, struct tok **listptr)
 {
 	struct tok     *list;
-	int             idx = 0, i, len;
+	int             idx = 0;
+	unsigned int    i, len;
 	char           *s, *name, c, c2, nt;
 
 	/*- allocate a block of memory to hold the maximum amount of tokens */
@@ -279,7 +283,7 @@ tokenize(struct memh *mh, char **string, struct tok **listptr)
 	*string = s;
 	/*- lace up the tokens and null-terminate the strings */
 	if (idx > 0) {
-		for (i = 0; i < idx; i++) {
+		for (i = 0; i < (unsigned int) idx; i++) {
 			list[i].next = &list[i + 1];
 			if (list[i].token == TK_VAR || list[i].token == TK_ASSN)
 				*(list[i].name_end) = '\0';
@@ -1173,13 +1177,10 @@ put_var(struct vartable *vt, char *name, struct val *value)
 	return NULL;
 }
 
-#ifndef lint
 void
 getversion_evaluate_c()
 {
-	const char     *x = "$Id: evaluate.c,v 2.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
-	x = sccsidevalh;
+	const char     *x = "$Id: evaluate.c,v 2.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
-#endif

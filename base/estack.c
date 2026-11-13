@@ -1,5 +1,8 @@
 /*
  * $Log: estack.c,v $
+ * Revision 1.4  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2025-01-21 22:19:24+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -37,7 +40,7 @@ char           *
 estack(int  fderr, const char *errorstr)
 {
 	unsigned int    len, i, tmperrno;
-	static int      mylen;
+	static uint     mylen;
 	char           *ptr, *cptr;
 	static char    *error_store;
 	static char     sserrbuf[512];
@@ -97,6 +100,6 @@ estack(int  fderr, const char *errorstr)
 void
 getversion_estack_qc()
 {
-	const char     *x = "$Id: estack.c,v 1.3 2025-01-21 22:19:24+05:30 Cprogrammer Exp mbhangui $";
-	x++; /*- No dollar for OSS/FS */
+	const char     *x = "$Id: estack.c,v 1.4 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
+	(void) x;
 }

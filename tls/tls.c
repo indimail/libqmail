@@ -1,5 +1,5 @@
 /*
- * $Id: tls.c,v 1.14 2026-10-27 21:15:35+05:30 Cprogrammer Exp mbhangui $
+ * $Id: tls.c,v 1.15 2026-11-13 21:23:24+05:30 Cprogrammer Exp mbhangui $
  *
  * ssl_timeoutio functions from Frederik Vermeulen's
  * tls patch for qmail
@@ -34,7 +34,7 @@
 #include "tls.h"
 
 #ifndef	lint
-static char     sccsid[] = "$Id: tls.c,v 1.14 2026-10-27 21:15:35+05:30 Cprogrammer Exp mbhangui $";
+static char     sccsid[] = "$Id: tls.c,v 1.15 2026-11-13 21:23:24+05:30 Cprogrammer Exp mbhangui $";
 #endif
 
 #ifdef HAVE_SSL
@@ -328,6 +328,8 @@ set_rsa_dh(SSL_CTX *ctx)
 static int
 verify_cb(int preverify_ok, X509_STORE_CTX *ctx)
 {
+	(void) preverify_ok;
+	(void) ctx;
 	return 1;
 }
 
@@ -1000,8 +1002,8 @@ tls_accept(int timeout, int rfd, int wfd, SSL *myssl)
 }
 
 ssize_t
-ssl_timeoutio(int (*fun1) (SSL *, char *, size_t), int (*fun2)(SSL *),
-		long t, int rfd, int wfd, SSL *myssl, char *buf, size_t len)
+ssl_timeoutio(int (*fun1) (SSL *, char *, int), int (*fun2)(SSL *),
+		long t, int rfd, int wfd, SSL *myssl, char *buf, int len)
 {
 	int             n = 0;
 	const long      end = t + time(NULL);
@@ -1026,7 +1028,7 @@ ssl_timeoutio(int (*fun1) (SSL *, char *, size_t), int (*fun2)(SSL *),
 		default: /*- SSL_accept(), SSL_connect() will return here */
 			return r; /*- some other error. See man SSL_read(3ossl), SSL_write(3ossl), etc */
 		case SSL_ERROR_WANT_READ:
-			if (errno == EAGAIN && usessl == client && fun1 == (int (*)(SSL *, char *, size_t)) SSL_read && efd != -1)
+			if (errno == EAGAIN && usessl == client && fun1 == (int (*)(SSL *, char *, int)) SSL_read && efd != -1)
 				FD_SET(efd, &fds);
 			FD_SET(rfd, &fds);
 			n = select(efd != -1 && efd > rfd ? efd + 1 : rfd + 1, &fds, NULL, NULL, &tv);
@@ -1039,7 +1041,7 @@ ssl_timeoutio(int (*fun1) (SSL *, char *, size_t), int (*fun2)(SSL *),
 			 * efd becomes available to be read for data that can
 			 * be written to SSL.
 			 */
-			if (usessl == client && fun1 == (int (*)(SSL *, char *, size_t)) SSL_read && efd != -1) {
+			if (usessl == client && fun1 == (int (*)(SSL *, char *, int)) SSL_read && efd != -1) {
 				if (FD_ISSET(efd, &fds)) {
 					errno = EAGAIN;
 					return -1;
@@ -1105,8 +1107,8 @@ ssl_timeoutaccept(long t, int rfd, int wfd, SSL *ssl)
 	return r;
 }
 
-ssize_t
-allwritessl(SSL *myssl, const char *buf, size_t len)
+int
+allwritessl(SSL *myssl, const char *buf, int len)
 {
 	int             w;
 	size_t          total = 0;
@@ -1117,8 +1119,9 @@ allwritessl(SSL *myssl, const char *buf, size_t len)
 				continue;
 			return -1;	/*- note that some data may have been written */
 		}
-		if (w == 0)
+		if (w == 0) {
 			;	/*- luser's fault */
+		}
 		buf += w;
 		total += w;
 		len -= w;
@@ -1149,23 +1152,23 @@ ssl_timeoutrehandshake(long t, int rfd, int wfd, SSL *ssl)
 }
 
 ssize_t
-ssl_timeoutread(long t, int rfd, int wfd, SSL *myssl, char *buf, size_t len)
+ssl_timeoutread(long t, int rfd, int wfd, SSL *myssl, char *buf, int len)
 {
-	ssize_t         n;
+	int             n;
 
 	if (!buf)
 		return 0;
 	if ((n = SSL_pending(myssl)))
 		return (SSL_read(myssl, buf, n <= len ? n : len));
-	return ssl_timeoutio((int (*)(SSL *, char *, size_t))SSL_read, NULL, t, rfd, wfd, myssl, buf, len);
+	return ssl_timeoutio((int (*)(SSL *, char *, int)) SSL_read, NULL, t, rfd, wfd, myssl, buf, len);
 }
 
 ssize_t
-ssl_timeoutwrite(long t, int rfd, int wfd, SSL *myssl, const char *buf, size_t len)
+ssl_timeoutwrite(long t, int rfd, int wfd, SSL *myssl, const char *buf, int len)
 {
 	if (!buf)
 		return 0;
-	return ssl_timeoutio((int (*)(SSL *, char *, size_t))allwritessl, NULL, t, rfd, wfd, myssl, (char *) buf, len);
+	return ssl_timeoutio((int (*)(SSL *, char *, int)) allwritessl, NULL, t, rfd, wfd, myssl, (char *) buf, len);
 }
 #endif
 
@@ -1362,6 +1365,9 @@ getversion_tls_c()
 
 /*
  * $Log: tls.c,v $
+ * Revision 1.15  2026-11-13 21:23:24+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.14  2026-10-27 21:15:35+05:30  Cprogrammer
  * fix compiler warning
  *

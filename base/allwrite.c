@@ -1,5 +1,5 @@
 /*
- * $Id: allwrite.c,v 1.3 2025-01-21 22:18:44+05:30 Cprogrammer Exp mbhangui $
+ * $Id: allwrite.c,v 1.4 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $
  */
 #include <unistd.h>
 #include <sys/types.h>
@@ -17,8 +17,9 @@ allwrite(int fd, const char *buf, size_t len)
 				continue;
 			return -1;	/*- note that some data may have been written */
 		}
-		if (w == 0)
+		if (w == 0) {
 			;	/*- luser's fault */
+		}
 		buf += w;
 		total += w;
 		len -= w;
@@ -29,13 +30,16 @@ allwrite(int fd, const char *buf, size_t len)
 void
 getversion_allwrite_c()
 {
-	const char     *x = "$Id: allwrite.c,v 1.3 2025-01-21 22:18:44+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: allwrite.c,v 1.4 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*
  * $Log: allwrite.c,v $
+ * Revision 1.4  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2025-01-21 22:18:44+05:30  Cprogrammer
  * fixes for gcc14
  *

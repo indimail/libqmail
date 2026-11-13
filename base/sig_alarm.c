@@ -1,5 +1,8 @@
 /*
  * $Log: sig_alarm.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2025-01-21 22:19:48+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -46,7 +49,7 @@ sig_alarmdefault()
 void
 getversion_sig_alarm_c()
 {
-	const char     *x = "$Id: sig_alarm.c,v 1.6 2025-01-21 22:19:48+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: sig_alarm.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,8 @@
 /*
  * $Log: cdbmss.c,v $
+ * Revision 1.9  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.8  2025-01-21 22:19:11+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -41,7 +44,7 @@ int
 cdbmss_add(struct cdbmss *c, unsigned char *key, unsigned int keylen, unsigned char *data, unsigned int datalen)
 {
 	uint32          h;
-	int             i;
+	unsigned int    i;
 
 	cdbmake_pack((unsigned char *) c->packbuf, (uint32) keylen);
 	cdbmake_pack((unsigned char *) c->packbuf + 4, (uint32) datalen);
@@ -63,7 +66,7 @@ cdbmss_add(struct cdbmss *c, unsigned char *key, unsigned int keylen, unsigned c
 int
 cdbmss_finish(struct cdbmss *c)
 {
-	int             i;
+	unsigned int    i;
 	uint32          len;
 	uint32          u;
 
@@ -88,7 +91,7 @@ cdbmss_finish(struct cdbmss *c)
 void
 getversion_cdbmss_c()
 {
-	const char     *x = "$Id: cdbmss.c,v 1.8 2025-01-21 22:19:11+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: cdbmss.c,v 1.9 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

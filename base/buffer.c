@@ -1,5 +1,5 @@
 /*
- * $Id: buffer.c,v 1.3 2025-01-21 22:18:54+05:30 Cprogrammer Exp mbhangui $
+ * $Id: buffer.c,v 1.4 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $
  */
 #include <unistd.h>
 #include <errno.h>
@@ -175,8 +175,9 @@ allwrite(ssize_t(*op) (int, const char *, size_t), int fd, const char *buf, size
 				continue;
 			return -1; /* note that some data may have been written */
 		}
-		if (w == 0) /* luser's fault */
+		if (w == 0) {/* luser's fault */
 			;
+		}
 		buf += w;
 		len -= w;
 	}
@@ -275,6 +276,9 @@ buffer_putsflush(buffer *s, const char *buf)
 
 /*
  * $Log: buffer.c,v $
+ * Revision 1.4  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2025-01-21 22:18:54+05:30  Cprogrammer
  * fixes for gcc14
  *

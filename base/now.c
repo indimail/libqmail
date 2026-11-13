@@ -1,5 +1,8 @@
 /*
  * $Log: now.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2025-10-03 16:02:35+05:30  Cprogrammer
  * fixed datatype
  *
@@ -26,7 +29,7 @@ now()
 void
 getversion_now_c()
 {
-	const char     *x = "$Id: now.c,v 1.5 2025-10-03 16:02:35+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: now.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

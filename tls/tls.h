@@ -1,5 +1,5 @@
 /*
- * $Id: tls.h,v 1.9 2026-10-27 21:11:08+05:30 Cprogrammer Exp mbhangui $
+ * $Id: tls.h,v 1.10 2026-11-13 21:23:24+05:30 Cprogrammer Exp mbhangui $
  */
 #ifndef _TLS_H
 #define _TLS_H
@@ -27,12 +27,12 @@ SSL            *tls_session(SSL_CTX *, int);
 int             tls_connect(int, int, int, SSL *, const char *);
 int             tls_accept(int, int, int, SSL *);
 void            ssl_free();
-ssize_t         allwritessl(SSL *, const char *, size_t);
-ssize_t         ssl_timeoutio(int (*fun1) (SSL *, char *, size_t), int (*fun2)(SSL *), long, int, int, SSL *, char *, size_t);
+int             allwritessl(SSL *, const char *, int);
+ssize_t         ssl_timeoutio(int (*fun1) (SSL *, char *, int), int (*fun2)(SSL *), long, int, int, SSL *, char *, int);
 int             ssl_timeoutconn(long, int, int, SSL *);
 int             ssl_timeoutaccept(long, int, int, SSL *);
-ssize_t         ssl_timeoutread(long, int, int, SSL *, char *, size_t);
-ssize_t         ssl_timeoutwrite(long, int, int, SSL *, const char *, size_t);
+ssize_t         ssl_timeoutread(long, int, int, SSL *, char *, int);
+ssize_t         ssl_timeoutwrite(long, int, int, SSL *, const char *, int);
 int             ssl_timeoutrehandshake(long, int, int, SSL *);
 const char     *myssl_error_str();
 const char     *myssl_error();
@@ -52,6 +52,9 @@ EVP_PKEY       *get_dhkey(int, int, const char *);
 
 /*
  * $Log: tls.h,v $
+ * Revision 1.10  2026-11-13 21:23:24+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.9  2026-10-27 21:11:08+05:30  Cprogrammer
  * make translate() available regardless of #ifdef TLS
  *

@@ -1,5 +1,5 @@
 /*
- * $Id: token822.c,v 1.10 2025-01-21 22:21:57+05:30 Cprogrammer Exp mbhangui $
+ * $Id: token822.c,v 1.11 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
  */
 #include "stralloc.h"
 #include "alloc.h"
@@ -7,7 +7,7 @@
 #include "token822.h"
 #include "gen_allocdefs.h"
 
-static struct token822 comma = { TOKEN822_COMMA };
+static struct token822 comma = { TOKEN822_COMMA, 0, 0 };
 
 void
 token822_reverse(token822_alloc *ta)
@@ -84,7 +84,7 @@ atomok(char ch)
 static void
 atomcheck(struct token822 *t)
 {
-	int             i;
+	unsigned int    i;
 	char            ch;
 	for (i = 0; i < t->slen; ++i)
 	{
@@ -103,8 +103,7 @@ token822_unparse(stralloc *sa, token822_alloc *ta, unsigned int linelen)
 	struct token822 *t;
 	int             len;
 	int             ch;
-	int             i;
-	int             j;
+	unsigned int    i, j;
 	int             lasttype;
 	int             newtype;
 	char           *s;
@@ -151,6 +150,7 @@ token822_unparse(stralloc *sa, token822_alloc *ta, unsigned int linelen)
 				case '\r':
 				case '\n':
 					++len;
+					/* fall through */
 				default:
 					++len;
 				}
@@ -221,6 +221,7 @@ token822_unparse(stralloc *sa, token822_alloc *ta, unsigned int linelen)
 				case '\r':
 				case '\n':
 					*s++ = '\\';
+					/* fall through */
 				default:
 					*s++ = ch;
 				}
@@ -242,9 +243,7 @@ int
 token822_unquote(stralloc       *sa, token822_alloc *ta)
 {
 	struct token822 *t;
-	int             len;
-	int             i;
-	int             j;
+	unsigned int    len, i, j;
 	char           *s;
 
 	len = 0;
@@ -264,6 +263,7 @@ token822_unquote(stralloc       *sa, token822_alloc *ta)
 			break;
 		case TOKEN822_LITERAL:
 			len += 2;
+			/* fall through */
 		case TOKEN822_ATOM:
 		case TOKEN822_QUOTE:
 			len += t->slen;
@@ -371,6 +371,7 @@ token822_parse(token822_alloc *ta, stralloc *sa, stralloc *buf)
 				case '\\':
 					if (++i >= salen)
 						return 0;
+					/* fall through */
 				default:
 					++numchars;
 				}
@@ -391,6 +392,7 @@ token822_parse(token822_alloc *ta, stralloc *sa, stralloc *buf)
 				case '\\':
 					if (++i >= salen)
 						return 0;
+					/* fall through */
 				default:
 					++numchars;
 				}
@@ -411,6 +413,7 @@ token822_parse(token822_alloc *ta, stralloc *sa, stralloc *buf)
 				case '\\':
 					if (++i >= salen)
 						return 0;
+					/* fall through */
 				default:
 					++numchars;
 				}
@@ -494,6 +497,7 @@ token822_parse(token822_alloc *ta, stralloc *sa, stralloc *buf)
 					break;
 				case '\\':
 					++i;	/*- assert: < salen */
+					/* fall through */
 				default:
 					*cbuf++ = sa->s[i];
 					++t->slen;
@@ -516,6 +520,7 @@ token822_parse(token822_alloc *ta, stralloc *sa, stralloc *buf)
 					break;
 				case '\\':
 					++i;	/*- assert: < salen */
+					/* fall through */
 				default:
 					*cbuf++ = sa->s[i];
 					++t->slen;
@@ -538,6 +543,7 @@ token822_parse(token822_alloc *ta, stralloc *sa, stralloc *buf)
 					break;
 				case '\\':
 					++i;	/*- assert: < salen */
+					/* fall through */
 				default:
 					*cbuf++ = sa->s[i];
 					++t->slen;
@@ -570,7 +576,7 @@ token822_parse(token822_alloc *ta, stralloc *sa, stralloc *buf)
 static int
 gotaddr(token822_alloc *taout, token822_alloc *taaddr, int (*callback) (token822_alloc *))
 {
-	int             i;
+	unsigned int    i;
 
 	if (callback(taaddr) != 1)
 		return 0;
@@ -687,13 +693,16 @@ if (!token822_append(taout,&comma)) return -1; }
 void
 getversion_token822_c()
 {
-	const char     *x = "$Id: token822.c,v 1.10 2025-01-21 22:21:57+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: token822.c,v 1.11 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*
  * $Log: token822.c,v $
+ * Revision 1.11  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.10  2025-01-21 22:21:57+05:30  Cprogrammer
  * fixes for gcc14
  *

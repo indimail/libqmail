@@ -1,5 +1,8 @@
 /*
  * $Log: timeoutwrite.c,v $
+ * Revision 1.10  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.9  2025-01-21 22:21:49+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -86,7 +89,7 @@ timeoutwrite(long t, int fd, char *buf, size_t len)
 void
 getversion_timeoutwrite_c()
 {
-	const char     *x = "$Id: timeoutwrite.c,v 1.9 2025-01-21 22:21:49+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: timeoutwrite.c,v 1.10 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

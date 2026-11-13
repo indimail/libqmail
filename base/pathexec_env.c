@@ -1,4 +1,4 @@
-/* $Id: pathexec_env.c,v 1.8 2024-11-13 09:02:54+05:30 Cprogrammer Exp mbhangui $ */
+/* $Id: pathexec_env.c,v 1.9 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $ */
 #include "stralloc.h"
 #include "alloc.h"
 #include "str.h"
@@ -105,13 +105,16 @@ pathexec_env_plus(const char *var, int len)
 void
 getversion_pathexec_env_c()
 {
-	const char     *x = "$Id: pathexec_env.c,v 1.8 2024-11-13 09:02:54+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: pathexec_env.c,v 1.9 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*
  * $Log: pathexec_env.c,v $
+ * Revision 1.9  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.8  2024-11-13 09:02:54+05:30  Cprogrammer
  * added pathexec_env_plus() to add env variables from plus variable
  *

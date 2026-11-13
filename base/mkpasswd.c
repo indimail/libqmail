@@ -1,5 +1,8 @@
 /*
  * $Log: mkpasswd.c,v $
+ * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.7  2024-05-17 16:12:36+05:30  Cprogrammer
  * fix discarded-qualifier-warnings
  *
@@ -76,7 +79,7 @@ mkpasswd(const char *newpasswd, stralloc *crypted, int encrypt_flag)
 void
 getversion_mkpasswd_c()
 {
-	const char     *x = "$Id: mkpasswd.c,v 1.7 2024-05-17 16:12:36+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: mkpasswd.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

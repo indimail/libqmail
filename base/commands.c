@@ -1,5 +1,8 @@
 /*
  * $Log: commands.c,v $
+ * Revision 1.14  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.13  2024-12-21 10:12:29+05:30  Cprogrammer
  * added cmd_name() function
  *
@@ -100,7 +103,7 @@ const char     *cmd_name(void)
 void
 getversion_commands_c()
 {
-	const char     *x = "$Id: commands.c,v 1.13 2024-12-21 10:12:29+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: commands.c,v 1.14 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

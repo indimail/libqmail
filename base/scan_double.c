@@ -1,5 +1,8 @@
 /*
  * $Log: scan_double.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -40,6 +43,7 @@ scan_double(const char *in, double *dest)
 	{
 	case '-':
 		neg = 1;
+		/* fall through */
 	case '+':
 		c++;
 		break;
@@ -64,6 +68,7 @@ scan_double(const char *in, double *dest)
 			switch (*c) {
 			case '-':
 				neg_t = 1;
+				/* fall through */
 			case '+':
 				c++;
 				break;
@@ -93,7 +98,7 @@ done:
 void
 getversion_scan_double_c()
 {
-	const char     *x = "$Id: scan_double.c,v 1.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: scan_double.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,5 @@
 /*
- * $Id: envdir.c,v 1.17 2025-01-21 22:19:20+05:30 Cprogrammer Exp mbhangui $
+ * $Id: envdir.c,v 1.18 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
  */
 #ifdef HAVE_CONFIG_H
 #include "config.h"
@@ -77,7 +77,7 @@ process_dot_envfile(char *fn, const char **e, int ignore_unreadable, int *unread
 {
 	struct stat     st;
 	char           *ptr, *cptr;
-	int             i;
+	unsigned int    i;
 	static stralloc sa;
 
 	if (lstat(fn, &st)) { /*- read file having env1=var1 lines */
@@ -103,13 +103,14 @@ process_dot_envfile(char *fn, const char **e, int ignore_unreadable, int *unread
 		 * size is smaller than filename length.
 		 */
 		i = openreadclose(fn, &sa, st.st_size);
-		if (i == -1 && errno == error_isdir) /*- ignore .envfile entry */
+		if ((int) i == -1 && errno == error_isdir) /*- ignore .envfile entry */
 			break;
-		/*- flow through if link points to a file */
+		/* if link points to a file */
+		/* fall through */
 	case S_IFREG:
 		if ((st.st_mode & S_IFMT) == S_IFREG)
 			i = openreadclose(fn, &sa, st.st_size);
-		if (i == -1 || !i) {
+		if ((int) i == -1 || !i) {
 			(*unreadable)++;
 			if (e)
 				*e = fn;
@@ -167,7 +168,7 @@ process_dot_envdir(const char *fn, const char **e, int ignore_unreadable, int *u
 {
 	struct stat     st;
 	char           *ptr, *cptr;
-	int             i;
+	unsigned int    i;
 	static stralloc sa;
 
 	if (lstat(fn, &st)) {
@@ -191,16 +192,17 @@ process_dot_envdir(const char *fn, const char **e, int ignore_unreadable, int *u
 		 * size is smaller than filename length.
 		 */
 		i = openreadclose(fn, &sa, st.st_size);
-		if (i == -1 && errno == error_isdir) {
+		if ((int) i == -1 && errno == error_isdir) {
 			if ((i = envdir(fn, e, ignore_unreadable, unreadable)))
 				return (i);
 			break;
 		}
-		/*- flow through if link points to a file */
+		/* fall through if link points to a file */
+		/* fall through */
 	case S_IFREG:
 		if ((st.st_mode & S_IFMT) == S_IFREG)
 			i = openreadclose(fn, &sa, st.st_size);
-		if (i == -1 || !i) {
+		if ((int) i == -1 || !i) {
 			(*unreadable)++;
 			if (e)
 				*e = fn;
@@ -241,7 +243,7 @@ envdir(const char *fn, const char **e, int ignore_unreadable, int *unreadable)
 	DIR            *dir;
 	direntry       *dt;
 	struct stat     st;
-	int             i, j, alen, len;
+	unsigned int    i, j, alen, len;
 	char           *d;
 	static stralloc sa;
 
@@ -251,7 +253,7 @@ envdir(const char *fn, const char **e, int ignore_unreadable, int *unreadable)
 		return -2;
 	}
 	/*- add current directory to visited list */
-	if ((j = if_visited(st.st_ino)) == -6) {
+	if ((int) (j = if_visited(st.st_ino)) == -6) {
 		if (e)
 			*e = error_str(errno);
 		return -6;
@@ -312,7 +314,7 @@ envdir(const char *fn, const char **e, int ignore_unreadable, int *unreadable)
 		str_copy(d + len, "/");
 		str_copy(d + len + 1, dt->d_name);
 		i = openreadclose(d, &sa, 256);
-		if (i == -1 || !i) {
+		if ((int) i == -1 || !i) {
 			(*unreadable)++;
 			if (ignore_unreadable)
 				continue;
@@ -367,13 +369,16 @@ envdir(const char *fn, const char **e, int ignore_unreadable, int *unreadable)
 void
 getversion_envdir_c()
 {
-	const char     *x = "$Id: envdir.c,v 1.17 2025-01-21 22:19:20+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: envdir.c,v 1.18 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*
  * $Log: envdir.c,v $
+ * Revision 1.18  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.17  2025-01-21 22:19:20+05:30  Cprogrammer
  * fixes for gcc14
  *

@@ -1,5 +1,5 @@
 /*
- * $Id: substdio.h,v 1.12 2025-01-21 22:21:42+05:30 Cprogrammer Exp mbhangui $
+ * $Id: substdio.h,v 1.13 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
  */
 
 #ifndef SUBSTDIO_H
@@ -26,11 +26,11 @@ int             substdio_putflush(substdio *, const char *, size_t);
 int             substdio_puts(substdio *, const char *);
 int             substdio_bputs(substdio *, const char *);
 int             substdio_putsflush(substdio *, const char *);
-int             substdio_get(substdio *, char *, int);
-int             substdio_bget(substdio *, char *, int);
+int             substdio_get(substdio *, char *, size_t);
+int             substdio_bget(substdio *, char *, size_t);
 int             substdio_feed(substdio *);
 char           *substdio_peek(substdio *);
-void            substdio_seek(substdio *, int);
+void            substdio_seek(substdio *, size_t);
 int             substdio_copy(substdio *, substdio *);
 
 #define substdio_fileno(s) ((s)->fd)
@@ -49,6 +49,9 @@ int             substdio_copy(substdio *, substdio *);
 
 /*
  * $Log: substdio.h,v $
+ * Revision 1.13  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.12  2025-01-21 22:21:42+05:30  Cprogrammer
  * fixes for gcc14
  *

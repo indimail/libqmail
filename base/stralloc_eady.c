@@ -1,5 +1,8 @@
 /*
  * $Log: stralloc_eady.c,v $
+ * Revision 1.10  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.9  2025-01-21 22:20:19+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -40,7 +43,7 @@ GEN_ALLOC_ready(stralloc, char, s, len, a, 30, stralloc_ready)
 void
 getversion_stralloc_eady_c()
 {
-	const char     *x = "$Id: stralloc_eady.c,v 1.9 2025-01-21 22:20:19+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: stralloc_eady.c,v 1.10 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

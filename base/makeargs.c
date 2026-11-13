@@ -1,5 +1,8 @@
 /*
  * $Log: makeargs.c,v $
+ * Revision 2.13  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 2.12  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -147,13 +150,10 @@ free_makeargs(char **argv)
 	return;
 }
 
-#ifndef	lint
 void
 getversion_makeargs_c()
 {
-	const char      *x = "$Id: makeargs.c,v 2.12 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char      *x = "$Id: makeargs.c,v 2.13 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
-	return;
+	(void) x;
 }
-#endif

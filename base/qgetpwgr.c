@@ -1,5 +1,8 @@
 /*
  * $Log: qgetpwgr.c,v $
+ * Revision 1.12  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.11  2025-01-21 22:19:37+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -969,7 +972,7 @@ qgetservent()
 void
 getversion_qgetpwgr_c()
 {
-	const char     *x = "$Id: qgetpwgr.c,v 1.11 2025-01-21 22:19:37+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: qgetpwgr.c,v 1.12 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

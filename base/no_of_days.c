@@ -1,5 +1,8 @@
 /*-
  * $Log: no_of_days.c,v $
+ * Revision 1.5  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -25,10 +28,6 @@
 #include <stralloc.h>
 #include <strerr.h>
 #include <fmt.h>
-
-#ifndef	lint
-const char      sccsid[] = "$Id: no_of_days.c,v 1.4 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
-#endif
 
 static void
 die_nomem()
@@ -69,3 +68,11 @@ no_of_days(time_t seconds)
 		die_nomem();
 	return (tmpbuf.s);
 }
+
+void
+getversion_no_of_days_c()
+{
+	const char     *x = "$Id: no_of_days.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
+	(void) x;
+}
+

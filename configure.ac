@@ -1,5 +1,8 @@
 #
 # $Log: configure.ac,v $
+# Revision 1.46  2026-11-13 21:22:32+05:30  Cprogrammer
+# Fix warnings from -Wextra
+#
 # Revision 1.45  2026-03-26 21:41:40+05:30  Cprogrammer
 # fix for solaris
 #
@@ -136,7 +139,7 @@
 # Revision 1.1  2014-09-02 22:13:49+05:30  Cprogrammer
 # Initial revision
 #
-# $Id: configure.ac,v 1.45 2026-03-26 21:41:40+05:30 Cprogrammer Exp mbhangui $
+# $Id: configure.ac,v 1.46 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
 #
 AC_PREREQ([2.64])
 AC_INIT([libqmail],m4_normalize(m4_include([conf-version])),m4_normalize(m4_include([conf-email])),libqmail, [https://github.com/indimail/libqmail])
@@ -167,13 +170,13 @@ case "$host" in
 	;;
 *-*-linux*)
 	CPPFLAGS="$CPPFLAGS -Dlint -DLINUX -Wall"
-	CFLAGS="$CFLAGS -O4 -Wall -Wimplicit -fPIC -fno-strict-aliasing"
+	CFLAGS="$CFLAGS -O4 -Wextra -Wall -Wimplicit -fPIC -fno-strict-aliasing"
 	CFLAGS="$CFLAGS -Wunused -Wcomment -Wchar-subscripts -Wuninitialized"
 	CFLAGS="$CFLAGS -Wshadow -Wcast-align -Wwrite-strings"
 	;;
 *-*-freebsd*)
 	CPPFLAGS="$CPPFLAGS -I/usr/local/include -Dlint -DFREEBSD -Wall"
-	CFLAGS="$CFLAGS -O3 -Wall -Wimplicit -fPIC -fno-strict-aliasing -Wunused"
+	CFLAGS="$CFLAGS -O3 -Wextra -Wall -Wimplicit -fPIC -fno-strict-aliasing -Wunused"
 	CFLAGS="$CFLAGS -Wcomment -Wchar-subscripts"
 	CFLAGS="$CFLAGS -Wuninitialized -Wshadow -Wwrite-strings -Wno-ignored-qualifiers"
 	CFLAGS="$CFLAGS -Wno-incompatible-pointer-types-discards-qualifiers -Wno-cast-align"

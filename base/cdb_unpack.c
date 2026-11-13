@@ -1,5 +1,8 @@
 /*
  * $Log: cdb_unpack.c,v $
+ * Revision 1.6  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -32,7 +35,7 @@ cdb_unpack(unsigned char *buf)
 void
 getversion_cdb_unpack_c()
 {
-	const char     *x = "$Id: cdb_unpack.c,v 1.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: cdb_unpack.c,v 1.6 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

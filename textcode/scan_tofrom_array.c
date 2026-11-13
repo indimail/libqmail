@@ -1,5 +1,8 @@
 /*
  * $Log: scan_tofrom_array.c,v $
+ * Revision 1.1  2026-11-13 21:23:24+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.1  2020-09-30 09:17:54+05:30  Cprogrammer
  * Initial revision
  *
@@ -29,7 +32,7 @@ scan_tofrom_array(size_t (*func)(const char *, char *, size_t *), array * src, a
 void
 getversion_scan_tofrom_array_c()
 {
-	const char     *x = "$Id: scan_tofrom_array.c,v 1.1 2020-09-30 09:17:54+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: scan_tofrom_array.c,v 1.1 2026-11-13 21:23:24+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,7 +1,3 @@
-#ifndef	lint
-const char      sccsid[] = "$Id: get_scram_secrets.c,v 1.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
-#endif
-
 #include <str.h>
 #include <scan.h>
 #include <stralloc.h>
@@ -149,8 +145,19 @@ get_scram_secrets(char *pass_str, int *mech, int *iter, char **salt,
 		return 4;
 	return 6;
 }
+
+void
+getversion_get_scrap_secrets_c()
+{
+	const char      x[] = "$Id: get_scram_secrets.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
+	(void) x;
+}
+
 /*
  * $Log: get_scram_secrets.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *

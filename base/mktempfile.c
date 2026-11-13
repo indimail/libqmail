@@ -1,5 +1,8 @@
 /*
  * $Log: mktempfile.c,v $
+ * Revision 1.4  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2025-01-21 22:19:31+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -72,13 +75,10 @@ mktempfile(int seekfd)
 	return (0);
 }
 
-#ifndef	lint
 void
 getversion_mktempfile_c()
 {
-	const char     *x = "$Id: mktempfile.c,v 1.3 2025-01-21 22:19:31+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: mktempfile.c,v 1.4 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x = sccsidmktempfileh;
-	x++;
+	(void) x;
 }
-#endif

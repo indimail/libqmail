@@ -1,5 +1,8 @@
 /*
  * $Log: timeoutread.c,v $
+ * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.7  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -79,7 +82,7 @@ timeoutread(long t, int fd, char *buf, size_t len)
 void
 getversion_timeoutread_c()
 {
-	const char     *x = "$Id: timeoutread.c,v 1.7 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: timeoutread.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

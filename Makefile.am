@@ -1,7 +1,7 @@
 COFLAGS=-z+05:30
 ACLOCAL_AMFLAGS=-I m4
 
-DEFS=@DEFS@ -Dlint -I. -Ibase -Iarray -Itextcode -Isocket -Itls
+DEFS=@DEFS@ -I. -Ibase -Iarray -Itextcode -Isocket -Itls
 
 libqmail_LTLIBRARIES = libqmail.la
 libqmail_la_SOURCES = $(COMMONSOURCES)
@@ -79,7 +79,7 @@ include_HEADERS = base/alloc.h base/allwrite.h base/arc4random.h \
 	base/byte.h base/caldate.h base/caltime.h base/case.h \
 	base/cdb.h base/cdb_make.h base/cdbmake.h base/cdbmss.h \
 	base/check_domain.h base/coe.h base/commands.h base/wildmat.h \
-	base/constmap.h base/date822fmt.h base/datetime.h base/digest_md5.h \
+	base/closefd.h base/constmap.h base/date822fmt.h base/datetime.h base/digest_md5.h \
 	base/direntry.h base/env.h base/error.h base/envdir.h base/evaluate.h \
 	base/fd.h base/fifo.h base/fmt.h base/gen_allocdefs.h \
 	base/gen_alloc.h base/get_scram_secrets.h base/getEnvConfig.h \
@@ -114,7 +114,7 @@ COMMONSOURCES = base/alloc.c base/alloc_re.c base/allwrite.c base/arc4random.c \
 	base/cdb_hash.c base/cdb_make.c \
 	base/cdbmake_add.c base/cdbmake_hash.c base/cdbmss.c base/cdbmake_pack.c \
 	base/cdb_seek.c base/cdb_unpack.c base/check_domain.c base/coe.c \
-	base/commands.c base/constmap.c base/date822fmt.c base/datetime.c \
+	base/closefd.c base/commands.c base/constmap.c base/date822fmt.c base/datetime.c \
 	base/datetime_un.c base/digest_md5.c base/env.c base/envdir.c \
 	base/envread.c base/error.c base/error_str.c base/error_temp.c \
 	base/estack.c base/evaluate.c base/fd_copy.c base/fd_move.c base/fifo.c \
@@ -310,6 +310,7 @@ base/byte_rcspn.lo: byte.h
 base/byte_zero.lo: byte.h
 base/byte_diff.lo: byte.h
 base/coe.lo: coe.h
+base/closefd.lo: closefd.h
 base/constmap.lo: constmap.h alloc.h case.h hasbltnofl.h builtinoflmacros.h
 base/date822fmt.lo: datetime.h fmt.h date822fmt.h
 base/envdir.lo: error.h open.h pathexec.h openreadclose.h byte.h \

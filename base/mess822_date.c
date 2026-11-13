@@ -1,5 +1,8 @@
 /*
  * $Log: mess822_date.c,v $
+ * Revision 1.5  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -71,7 +74,7 @@ mess822_date(stralloc *out, mess822_time *when)
 void
 getversion_mess822_date_c()
 {
-	const char     *x = "$Id: mess822_date.c,v 1.4 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: mess822_date.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

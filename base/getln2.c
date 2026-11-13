@@ -1,5 +1,8 @@
 /*
  * $Log: getln2.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -38,7 +41,7 @@ getln2(register substdio *ss, register stralloc *sa, char **cont, unsigned int *
 		}
 		x = substdio_PEEK(ss);
 		i = byte_chr(x, n, sep);
-		if (i < n) {
+		if ((int) i < n) {
 			substdio_SEEK(ss, *clen = i + 1);
 			*cont = x;
 			return 0;
@@ -53,7 +56,7 @@ getln2(register substdio *ss, register stralloc *sa, char **cont, unsigned int *
 void
 getversion_getln2_c()
 {
-	const char     *x = "$Id: getln2.c,v 1.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: getln2.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,8 @@
 /*
  * $Log: cdb_seek.c,v $
+ * Revision 1.10  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.9  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -57,7 +60,7 @@ match(int fd, const char *key, unsigned int len)
 
 	while (len > 0) {
 		n = sizeof(buf);
-		if (n > len)
+		if (n > (int) len)
 			n = len;
 		if (cdb_bread(fd, buf, n) == -1)
 			return -1;
@@ -124,7 +127,7 @@ cdb_seek(int fd, const char *key, unsigned int len, uint32 *dlen)
 void
 getversion_cdb_seek_c()
 {
-	const char     *x = "$Id: cdb_seek.c,v 1.9 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: cdb_seek.c,v 1.10 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

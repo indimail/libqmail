@@ -1,5 +1,8 @@
 /*
  * $Log: mess822_addr.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -35,8 +38,7 @@ static int      state;
 static int
 docomment(stralloc *out)
 {
-	int             i;
-	int             j;
+	unsigned int    i, j;
 	char            ch;
 
 	for (j = i = 0; j < comment.len; ++j) {
@@ -167,11 +169,13 @@ mess822_addrlist(stralloc *out, const char *in)
 		switch (tokens.s[j])
 		{
 		case ' ':
+			/* fall through */
 		case '\t':
 			if (!addcomment(" "))
 				return 0;
 			break;
 		case ';':
+			/* fall through */
 		case ',':
 			if (!doit(out))
 				return 0;
@@ -228,7 +232,8 @@ mess822_addrlist(stralloc *out, const char *in)
 					if (tokens.s[j] == '<')
 						break;
 				}
-			} /*- fall through */
+			}
+			/* fall through */
 		case ':':
 			flagphrase = 1;
 			break;
@@ -258,7 +263,7 @@ mess822_addrlist(stralloc *out, const char *in)
 void
 getversion_mess822_addr_c()
 {
-	const char     *x = "$Id: mess822_addr.c,v 1.6 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: mess822_addr.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

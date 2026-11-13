@@ -1,5 +1,8 @@
 /*
  * $Log: mess822_ok.c,v $
+ * Revision 1.5  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2024-05-09 23:46:54+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -19,9 +22,7 @@
 int
 mess822_ok(stralloc *sa)
 {
-	int             i;
-	int             len;
-	int             colon;
+	unsigned int    i, len, colon;
 
 	len = sa->len;
 	if (len && (sa->s[len - 1] == '\n'))
@@ -54,7 +55,7 @@ mess822_ok(stralloc *sa)
 void
 getversion_mess822_ok_c()
 {
-	const char     *x = "$Id: mess822_ok.c,v 1.4 2024-05-09 23:46:54+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: mess822_ok.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

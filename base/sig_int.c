@@ -1,5 +1,8 @@
 /*
  * $Log: sig_int.c,v $
+ * Revision 1.5  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2025-01-21 22:20:11+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -44,7 +47,7 @@ sig_intdefault()
 void
 getversion_sig_int_c()
 {
-	const char     *x = "$Id: sig_int.c,v 1.4 2025-01-21 22:20:11+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: sig_int.c,v 1.5 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

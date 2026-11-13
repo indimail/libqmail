@@ -1,5 +1,5 @@
 /*
- * $Id: subfdins.c,v 1.9 2025-01-21 22:20:35+05:30 Cprogrammer Exp mbhangui $
+ * $Id: subfdins.c,v 1.10 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
  */
 #include <unistd.h>
 #include "substdio.h"
@@ -20,13 +20,16 @@ substdio       *subfdinsmall = &it;
 void
 getversion_subfdins_c()
 {
-	const char     *x = "$Id: subfdins.c,v 1.9 2025-01-21 22:20:35+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: subfdins.c,v 1.10 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*
  * $Log: subfdins.c,v $
+ * Revision 1.10  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.9  2025-01-21 22:20:35+05:30  Cprogrammer
  * fixes for gcc14
  *

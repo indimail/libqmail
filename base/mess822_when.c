@@ -1,5 +1,8 @@
 /*
  * $Log: mess822_when.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:54+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -27,9 +30,8 @@ static struct caltime ct;
 int
 mess822_when(mess822_time *out, const char *in)
 {
-	int             state;
-	int             pos;
-	int             flagnumeric;
+	unsigned int    pos;
+	int             state, flagnumeric;
 	long            number;
 	char           *x;
 	int             known;
@@ -158,6 +160,7 @@ mess822_when(mess822_time *out, const char *in)
 			case 7:
 				ct.second = 0;
 				state = 9;
+				/* fall through */
 			case 9:
 				known = 2;
 				if (flagnumeric)
@@ -284,7 +287,7 @@ mess822_when(mess822_time *out, const char *in)
 void
 getversion_mess822_when_c()
 {
-	const char     *x = "$Id: mess822_when.c,v 1.5 2024-05-09 23:46:54+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: mess822_when.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

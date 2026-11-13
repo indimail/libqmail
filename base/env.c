@@ -1,5 +1,8 @@
 /*
  * $Log: env.c,v $
+ * Revision 1.13  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.12  2025-01-21 22:19:14+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -50,8 +53,8 @@
 #include "builtinoflmacros.h"
 
 int             env_isinit = 0;	/*- if env_isinit: */
-static int      ea;				/*- environ is a pointer to ea+1 char*'s.  */
-static int      en;				/*- the first en of those are ALLOCATED. environ[en] is 0.  */
+static uint     ea;				/*- environ is a pointer to ea+1 char*'s.  */
+static uint     en;				/*- the first en of those are ALLOCATED. environ[en] is 0.  */
 static char   **origenv;        /*- points to pristine original environment */
 
 static void
@@ -236,7 +239,7 @@ restore_env()
 void
 getversion_env_c()
 {
-	const char     *x = "$Id: env.c,v 1.12 2025-01-21 22:19:14+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: env.c,v 1.13 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

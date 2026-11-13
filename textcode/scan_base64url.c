@@ -1,5 +1,8 @@
 /*
  * $Log: scan_base64url.c,v $
+ * Revision 1.1  2026-11-13 21:23:24+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.1  2020-09-30 09:16:27+05:30  Cprogrammer
  * Initial revision
  *
@@ -52,7 +55,7 @@ scan_base64url(const char *src, char *dest, size_t *destlen)
 void
 getversion_scan_base64url_c()
 {
-	const char     *x = "$Id: scan_base64url.c,v 1.1 2020-09-30 09:16:27+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: scan_base64url.c,v 1.1 2026-11-13 21:23:24+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

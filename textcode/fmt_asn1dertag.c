@@ -1,5 +1,8 @@
 /*
  * $Log: fmt_asn1dertag.c,v $
+ * Revision 1.1  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.1  2020-09-30 09:16:27+05:30  Cprogrammer
  * Initial revision
  *
@@ -32,7 +35,7 @@ fmt_asn1dertag(char *dest, unsigned long long l)
 void
 getversion_fmt_asn1dertag_c()
 {
-	const char     *x = "$Id: fmt_asn1dertag.c,v 1.1 2020-09-30 09:16:27+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: fmt_asn1dertag.c,v 1.1 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

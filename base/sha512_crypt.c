@@ -1,5 +1,8 @@
 /*
  * $Log: sha512_crypt.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2026-10-26 01:29:31+05:30  Cprogrammer
  * fix for cygwin
  *
@@ -412,7 +415,7 @@ static const char sha512_rounds_prefix[] = "rounds=";
 #define ROUNDS_MAX 999999999
 
 /*- Table with characters for base64 transformation.  */
-static const char b64t[64] = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+static const char b64t[] = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
 
 static char    *
@@ -546,7 +549,7 @@ sha512_crypt_r(const char *key, const char *salt, char *buffer, int buflen)
 	sha512_init_ctx(&alt_ctx);
 
 	/*- For every character in the password add the entire password.  */
-	for (cnt = 0; cnt < 16 + alt_result[0]; ++cnt)
+	for (cnt = 0; cnt < (size_t) 16 + alt_result[0]; ++cnt)
 		sha512_process_bytes(salt, salt_len, &alt_ctx);
 
 	/*- Finish the digest.  */
@@ -890,7 +893,7 @@ main(void)
 void
 getversion_sha512_crypt_c()
 {
-	const char     *x = "$Id: sha512_crypt.c,v 1.6 2026-10-26 01:29:31+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: sha512_crypt.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

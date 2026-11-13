@@ -1,5 +1,8 @@
 /*
  * $Log: strmsg_out.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2024-05-09 23:46:54+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -28,6 +31,7 @@ strmsg_out(c_char *x1, c_char *x2, c_char *x3, c_char *x4, c_char *x5, c_char *x
 		c_char *x7, c_char *x8, c_char *x9, c_char *x10, c_char *x11, c_char *x12,
 		c_char *x13, c_char *x14, c_char *x15, c_char *x16)
 {
+	(void) x16;
 	if (x1)
 		substdio_puts(subfdout, x1);
 	if (x2)
@@ -64,7 +68,7 @@ strmsg_out(c_char *x1, c_char *x2, c_char *x3, c_char *x4, c_char *x5, c_char *x
 void
 getversion_strmsg_out_c()
 {
-	const char     *x = "$Id: strmsg_out.c,v 1.6 2024-05-09 23:46:54+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: strmsg_out.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

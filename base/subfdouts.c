@@ -1,5 +1,5 @@
 /*
- * $Id: subfdouts.c,v 1.7 2025-01-21 22:21:33+05:30 Cprogrammer Exp mbhangui $
+ * $Id: subfdouts.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
  */
 
 #include <unistd.h>
@@ -13,13 +13,16 @@ substdio       *subfdoutsmall = &it;
 void
 getversion_subfdouts_c()
 {
-	const char     *x = "$Id: subfdouts.c,v 1.7 2025-01-21 22:21:33+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: subfdouts.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*
  * $Log: subfdouts.c,v $
+ * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.7  2025-01-21 22:21:33+05:30  Cprogrammer
  * fixes for gcc14
  *

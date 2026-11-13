@@ -1,5 +1,8 @@
 /*
  * $Log: cdb_make.c,v $
+ * Revision 1.5  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.4  2025-01-21 22:19:04+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -200,7 +203,7 @@ cdb_make_finish(struct cdb_make *c)
 void
 getversion_cdb_make_c()
 {
-	const char     *x = "$Id: cdb_make.c,v 1.4 2025-01-21 22:19:04+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: cdb_make.c,v 1.5 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

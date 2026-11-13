@@ -1,5 +1,8 @@
 /*
  * $Log: chkshsgr.c,v $
+ * Revision 1.9  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.8  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -33,7 +36,7 @@ main()
 void
 getversion_chkshsgr_c()
 {
-	const char     *x = "$Id: chkshsgr.c,v 1.8 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: chkshsgr.c,v 1.9 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

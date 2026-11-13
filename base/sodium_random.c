@@ -1,5 +1,8 @@
 /*
  * $Log: sodium_random.c,v $
+ * Revision 1.3  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.2  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -35,7 +38,7 @@ sodium_random(char *str, size_t len)
 void
 getversion_sodium_random_c()
 {
-	const char     *x = "$Id: sodium_random.c,v 1.2 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: sodium_random.c,v 1.3 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

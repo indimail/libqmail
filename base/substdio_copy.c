@@ -1,5 +1,8 @@
 /*
  * $Log: substdio_copy.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -38,7 +41,7 @@ substdio_copy(register substdio *ssout, register substdio *ssin)
 void
 getversion_substdio_copy_c()
 {
-	const char     *x = "$Id: substdio_copy.c,v 1.5 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: substdio_copy.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

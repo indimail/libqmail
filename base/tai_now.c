@@ -1,5 +1,8 @@
 /*
  * $Log: tai_now.c,v $
+ * Revision 1.6  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.5  2025-10-03 16:14:20+05:30  Cprogrammer
  * Fixed datatype for argument passed to time()
  *
@@ -28,7 +31,7 @@ tai_now(struct tai *t)
 void
 getversion_tai_now_c()
 {
-	const char     *x = "$Id: tai_now.c,v 1.5 2025-10-03 16:14:20+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: tai_now.c,v 1.6 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

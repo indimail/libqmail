@@ -1,5 +1,8 @@
 /*
  * $Log: hmac_md5.c,v $
+ * Revision 1.7  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.6  2026-03-26 21:39:19+05:30  Cprogrammer
  * include strings.h for solaris
  *
@@ -91,10 +94,6 @@ hmac_md5(unsigned char *text, /*- pointer to data stream */
 void
 getversion_hmac_md5_c()
 {
-	const char     *x = "$Id: hmac_md5.c,v 1.6 2026-03-26 21:39:19+05:30 Cprogrammer Exp mbhangui $";
-#ifndef lint
-	x=sccsidmd5h;
-	x=sccsidglobalh;
-#endif
-	x++;
+	const char     *x = "$Id: hmac_md5.c,v 1.7 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
+	(void) x;
 }

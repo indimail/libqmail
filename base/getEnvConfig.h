@@ -1,5 +1,8 @@
 /*
  * $Log: getEnvConfig.h,v $
+ * Revision 1.4  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -17,6 +20,7 @@
 #define GETENVCONFIGSTR_H
 
 void            getEnvConfigStr(char **, const char *, char *);
+void            getEnvConfiguInt(unsigned int *, const char *, unsigned int);
 void            getEnvConfigInt(int *, const char *, int);
 void            getEnvConfigLong(long *, const char *, long);
 void            getEnvConfiguLong(unsigned long *, const char *, unsigned long);

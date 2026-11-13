@@ -1,5 +1,8 @@
 /*
  * $Log: substdi.c,v $
+ * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.7  2024-05-12 00:10:20+05:30  mbhangui
  * fix function prototypes
  *
@@ -77,14 +80,14 @@ substdio_feed(register substdio *s)
 }
 
 int
-substdio_bget(register substdio *s, register char *buf, register int len)
+substdio_bget(register substdio *s, register char *buf, register size_t len)
 {
-	register int    r;
+	register ssize_t r;
 
 	if (s->p > 0)
 		return getthis(s, buf, len);
 	r = s->n;
-	if (r <= len)
+	if ((size_t) r <= len)
 		return oneread(s->op, s->fd, buf, r);
 	r = substdio_feed(s);
 	if (r <= 0)
@@ -93,7 +96,7 @@ substdio_bget(register substdio *s, register char *buf, register int len)
 }
 
 int
-substdio_get(register substdio *s, register char *buf, register int len)
+substdio_get(register substdio *s, register char *buf, register size_t len)
 {
 	register int    r;
 
@@ -114,7 +117,7 @@ substdio_peek(register substdio *s)
 }
 
 void
-substdio_seek(register substdio *s, register int len)
+substdio_seek(register substdio *s, register size_t len)
 {
 	s->n += len;
 	s->p -= len;
@@ -123,7 +126,7 @@ substdio_seek(register substdio *s, register int len)
 void
 getversion_substdi_c()
 {
-	const char     *x = "$Id: substdi.c,v 1.7 2024-05-12 00:10:20+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: substdi.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

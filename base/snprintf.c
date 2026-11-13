@@ -32,7 +32,7 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  *
- * $Id: snprintf.c,v 1.3 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $
+ * $Id: snprintf.c,v 1.4 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
  */
 
 #ifdef HAVE_CONFIG_H
@@ -86,7 +86,7 @@ subprintf(va_alist)
 va_dcl
 #endif
 {
-	int             r;
+	ssize_t         r;
 	va_list         ap;
 #ifndef HAVE_STDARG_H
 	substdio       *ss;
@@ -106,7 +106,7 @@ va_dcl
 	}
 	sa.len = 0;
 	r = vsnprintf(sa.s, subprintf_bufsiz + 1, format, ap);
-	if (r > subprintf_bufsiz) {
+	if ((size_t) r > subprintf_bufsiz) {
 		va_end(ap);
 		if (!stralloc_ready(&sa, r + 1))
 			return -1;
@@ -138,7 +138,7 @@ qsnprintf(va_alist)
 va_dcl
 #endif
 {
-	int             r;
+	ssize_t         r;
 	va_list         ap;
 #ifndef HAVE_STDARG_H
 	stralloc       *saptr;
@@ -160,7 +160,7 @@ va_dcl
 	}
 	r = vsnprintf(saptr->s, size + 1, format, ap);
 	va_end(ap);
-	if (r > size) {
+	if ((size_t) r > size) {
 		if (!stralloc_ready(saptr, r  + 1))
 			return -1;
 		va_start(ap, format);
@@ -1225,13 +1225,16 @@ main(void)
 void
 getversion_snprintf_c()
 {
-	const char     *x = "$Id: snprintf.c,v 1.3 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: snprintf.c,v 1.4 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
 
 /*-
  * $Log: snprintf.c,v $
+ * Revision 1.4  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *

@@ -1,5 +1,8 @@
 /*
  * $Log: substdio.c,v $
+ * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.7  2025-01-21 22:21:37+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -36,7 +39,7 @@ substdio_fdbuf(register substdio *s, register ssize_t (*op)(int, char *, size_t)
 void
 getversion_substdio_c()
 {
-	const char     *x = "$Id: substdio.c,v 1.7 2025-01-21 22:21:37+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: substdio.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

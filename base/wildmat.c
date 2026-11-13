@@ -1,5 +1,5 @@
 /*-** wildmat.c.orig	Wed Dec  3 11:46:31 1997
- * $Revision: 1.9 $
+ * $Revision: 1.10 $
  * Do shell-style pattern matching for ?, \, [], and * characters.
  * Might not be robust in face of malformed patterns; e.g., "foo[a-"
  * could cause a segmentation violation. It is 8bit clean.
@@ -52,7 +52,7 @@ DoMatch(register const char *text, register const char *p)
 		{
 		case '\\': /*- Literal match with following character. */
 			p++;
-			/*- FALLTHROUGH */
+			/* fall through */
 		default:
 			if (*text != *p)
 				return FALSE;
@@ -112,7 +112,7 @@ wildmat(const char *text, const char *p)
 void
 getversion_wildmat_c()
 {
-	const char     *x = "$Id: wildmat.c,v 1.9 2024-05-23 17:14:05+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: wildmat.c,v 1.10 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

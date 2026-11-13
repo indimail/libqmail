@@ -1,5 +1,8 @@
 /*
  * $Log: substdo.c,v $
+ * Revision 1.15  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.14  2025-01-21 22:21:45+05:30  Cprogrammer
  * fixes for gcc14
  *
@@ -58,8 +61,9 @@ allwrite(register ssize_t (*op)(int, const char *, size_t),
 				continue;
 			return -1;	/*- note that some data may have been written */
 		}
-		if (w == 0)
+		if (w == 0) {
 			;	/*- luser's fault */
+		}
 		buf += w;
 		len -= w;
 	}
@@ -184,7 +188,7 @@ substdio_putsflush(register substdio *s, register const char *buf)
 void
 getversion_substdo_c()
 {
-	const char     *x = "$Id: substdo.c,v 1.14 2025-01-21 22:21:45+05:30 Cprogrammer Exp mbhangui $";
+	const char     *x = "$Id: substdo.c,v 1.15 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

@@ -1,5 +1,8 @@
 /*
  * $Log: udpopen.c,v $
+ * Revision 1.3  2026-11-13 21:22:32+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.2  2024-05-09 23:49:23+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -125,7 +128,7 @@ udpopen(char *rhost, char *servicename)
 void
 getversion_udpopen_c()
 {
-	const char     *x = "$Id: udpopen.c,v 1.2 2024-05-09 23:49:23+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: udpopen.c,v 1.3 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }

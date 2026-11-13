@@ -1,5 +1,8 @@
 /*
  * $Log: caldate_scan.c,v $
+ * Revision 1.4  2026-11-13 21:21:16+05:30  Cprogrammer
+ * Fix warnings from -Wextra
+ *
  * Revision 1.3  2024-05-09 23:46:19+05:30  mbhangui
  * fix discarded-qualifier compiler warnings
  *
@@ -55,7 +58,7 @@ caldate_scan(char *s, struct caldate *cd)
 void
 getversion_caldate_scan_c()
 {
-	const char     *x = "$Id: caldate_scan.c,v 1.3 2024-05-09 23:46:19+05:30 mbhangui Exp mbhangui $";
+	const char     *x = "$Id: caldate_scan.c,v 1.4 2026-11-13 21:21:16+05:30 Cprogrammer Exp mbhangui $";
 
-	x++;
+	(void) x;
 }
