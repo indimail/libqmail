@@ -1,4 +1,4 @@
-/* $Id: closefd.c,v 1.1 2026-11-13 21:29:05+05:30 Cprogrammer Exp mbhangui $ */
+/* $Id: closefd.c,v 1.2 2026-11-15 01:51:47+05:30 Cprogrammer Exp mbhangui $ */
 
 #include <unistd.h>
 #if defined(__linux__)
@@ -22,6 +22,11 @@ close_fds_loop(int start_fd, int max)
 }
 #endif
 
+/*
+ * closes count fds from start_fd and fd in
+ * the integer arry extra.  extra is terminated
+ * by -1.
+ */
 void
 close_extra_fds(int start_fd, int count, int *extra)
 {
@@ -46,6 +51,9 @@ close_extra_fds(int start_fd, int count, int *extra)
 
 /*-
  * $Log: closefd.c,v $
+ * Revision 1.2  2026-11-15 01:51:47+05:30  Cprogrammer
+ * added documentation
+ *
  * Revision 1.1  2026-11-13 21:29:05+05:30  Cprogrammer
  * Initial revision
  *
