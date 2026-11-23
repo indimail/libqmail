@@ -6,7 +6,7 @@ DEFS=@DEFS@ -I. -Ibase -Iarray -Itextcode -Isocket -Itls
 libqmail_LTLIBRARIES = libqmail.la
 libqmail_la_SOURCES = $(COMMONSOURCES)
 libqmail_la_LIBADD = @LIB_CRYPT@ @LIB_SSL@ @LIB_CRYPTO@ @LIB_SODIUM@ -lm
-libqmail_la_LDFLAGS = -version-info @LIBVER@:0:0 -no-undefined
+libqmail_la_LDFLAGS = -version-info @LIBVER@:1:0 -no-undefined
 libqmail_la_CFLAGS = -fPIC
 libqmaildir=@libdir@
 

@@ -112,8 +112,8 @@ done
 
 %files
 %defattr(-, root, root, 0755)
-%{_libdir}/libqmail.so.1
-%{_libdir}/libqmail.so.1.0.0
+%{_libdir}/libqmail.so.2
+%{_libdir}/libqmail.so.2.0.1
 
 %if %build_on_obs == 0
 %license %attr(0644,root,root)          %{_prefix}/share/doc/%{name}/COPYING

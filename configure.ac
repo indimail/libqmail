@@ -1,5 +1,8 @@
 #
 # $Log: configure.ac,v $
+# Revision 1.47  2026-11-23 22:05:31+05:30  Cprogrammer
+# bumped libqmail SONAME version
+#
 # Revision 1.46  2026-11-13 21:22:32+05:30  Cprogrammer
 # Fix warnings from -Wextra
 #
@@ -139,7 +142,7 @@
 # Revision 1.1  2014-09-02 22:13:49+05:30  Cprogrammer
 # Initial revision
 #
-# $Id: configure.ac,v 1.46 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
+# $Id: configure.ac,v 1.47 2026-11-23 22:05:31+05:30 Cprogrammer Exp mbhangui $
 #
 AC_PREREQ([2.64])
 AC_INIT([libqmail],m4_normalize(m4_include([conf-version])),m4_normalize(m4_include([conf-email])),libqmail, [https://github.com/indimail/libqmail])
@@ -236,7 +239,7 @@ AC_SUBST(defaultprefix)
 AC_SUBST(libdir)
 AC_SUBST(docdir)
 AC_SUBST(pkgconfigdir)
-LIBVER=1
+LIBVER=2
 AC_SUBST(LIBVER)
 AC_CONFIG_FILES([libqmail.pc:libqmail.pc.in],[], [])
 
