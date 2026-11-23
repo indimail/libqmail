@@ -1,5 +1,5 @@
 /*
- * $Id: substdio.h,v 1.13 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $
+ * $Id: substdio.h,v 1.14 2026-11-23 19:12:20+05:30 Cprogrammer Exp mbhangui $
  */
 
 #ifndef SUBSTDIO_H
@@ -8,7 +8,7 @@
 
 typedef struct substdio {
 	char           *x;
-	unsigned int    p;
+	size_t          p;
 	size_t          n;
 	int             fd;
 	ssize_t         (*op) (int, char *, size_t);
@@ -26,12 +26,12 @@ int             substdio_putflush(substdio *, const char *, size_t);
 int             substdio_puts(substdio *, const char *);
 int             substdio_bputs(substdio *, const char *);
 int             substdio_putsflush(substdio *, const char *);
-int             substdio_get(substdio *, char *, size_t);
-int             substdio_bget(substdio *, char *, size_t);
-int             substdio_feed(substdio *);
+ssize_t         substdio_get(substdio *, char *, size_t);
+ssize_t         substdio_bget(substdio *, char *, size_t);
+ssize_t         substdio_feed(substdio *);
 char           *substdio_peek(substdio *);
-void            substdio_seek(substdio *, size_t);
-int             substdio_copy(substdio *, substdio *);
+void            substdio_seek(substdio *, ssize_t);
+ssize_t         substdio_copy(substdio *, substdio *);
 
 #define substdio_fileno(s) ((s)->fd)
 
@@ -40,7 +40,7 @@ int             substdio_copy(substdio *, substdio *);
 #define SUBSTDIO_OUTSIZE 8192
 
 #define substdio_PEEK(s)     ((s)->x + (s)->n)
-#define substdio_SEEK(s,len) (((s)->p -= (len)) , ((s)->n += (len)))
+#define substdio_SEEK(s,len) (((s)->p -= (size_t) (len)) , ((s)->n += (size_t) (len)))
 
 #define substdio_BPUTC(s,c) \
   (((s)->n != (s)->p) ? ((s)->x[(s)->p++] = (c), 0) : substdio_bput((s),&(c),1))
@@ -49,6 +49,9 @@ int             substdio_copy(substdio *, substdio *);
 
 /*
  * $Log: substdio.h,v $
+ * Revision 1.14  2026-11-23 19:12:20+05:30  Cprogrammer
+ * standardized function return types and variable data types to match with read(2), write(2)
+ *
  * Revision 1.13  2026-11-13 21:22:32+05:30  Cprogrammer
  * Fix warnings from -Wextra
  *

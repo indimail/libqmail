@@ -1,5 +1,33 @@
 /*
+ * $Id: substdio.c,v 1.9 2026-11-23 19:12:15+05:30 Cprogrammer Exp mbhangui $
+ */
+#include "substdio.h"
+#include <sys/types.h>
+
+void
+substdio_fdbuf(register substdio *s, register ssize_t (*op)(int, char *, size_t),
+		register int fd, register char *buf, register size_t len)
+{
+	s->x = buf;
+	s->fd = fd;
+	s->op = op;
+	s->p = 0;
+	s->n = len;
+}
+
+void
+getversion_substdio_c(void)
+{
+	const char     *x = "$Id: substdio.c,v 1.9 2026-11-23 19:12:15+05:30 Cprogrammer Exp mbhangui $";
+
+	(void) x;
+}
+
+/*
  * $Log: substdio.c,v $
+ * Revision 1.9  2026-11-23 19:12:15+05:30  Cprogrammer
+ * standardized function return types and variable data types to match with read(2), write(2)
+ *
  * Revision 1.8  2026-11-13 21:22:32+05:30  Cprogrammer
  * Fix warnings from -Wextra
  *
@@ -21,25 +49,8 @@
  * Revision 1.2  2004-07-17 21:24:39+05:30  Cprogrammer
  * added RCS log
  *
+ * standardized function return types and variable data types to match
+ * with read(2) and write(2) with help from Claude (Claude Sonnet 5.5, Anthropic) with
+ * direction, review and test by Manvendra Bhangui
+ *
  */
-#include "substdio.h"
-#include <sys/types.h>
-
-void
-substdio_fdbuf(register substdio *s, register ssize_t (*op)(int, char *, size_t),
-		register int fd, register char *buf, register size_t len)
-{
-	s->x = buf;
-	s->fd = fd;
-	s->op = op;
-	s->p = 0;
-	s->n = len;
-}
-
-void
-getversion_substdio_c()
-{
-	const char     *x = "$Id: substdio.c,v 1.8 2026-11-13 21:22:32+05:30 Cprogrammer Exp mbhangui $";
-
-	(void) x;
-}

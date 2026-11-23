@@ -4,21 +4,23 @@ substdio_in \- substdio input routines
 .SH SYNTAX
 .B #include <substdio.h>
 
-int \fBsubstdio_get\fP(&\fIs\fR,\fIto\fR,\fIlen\fR);
+ssize_t \fBsubstdio_get\fP(&\fIs\fR,\fIto\fR,\fIlen\fR);
 
-int \fBsubstdio_bget\fP(&\fIs\fR,\fIto\fR,\fIlen\fR);
+ssize_t \fBsubstdio_bget\fP(&\fIs\fR,\fIto\fR,\fIlen\fR);
 
-int \fBsubstdio_feed\fP(&\fIs\fR);
+ssize_t \fBsubstdio_feed\fP(&\fIs\fR);
 
 char *\fBsubstdio_peek\fP(&\fIs\fR);
 
-void \fBsubstdio_seek\fP(&\fIs\fR,\fIlen\fR);
+void \fBsubstdio_seek\fP(&\fIs\fR,\fIslen\fR);
 
 substdio \fIs\fR;
 .br
 char *\fIto\fR;
 .br
-int \fIlen\fR;
+size_t \fIlen\fR;
+.br
+ssize_t \fIslen\fR;
 
 .SH DESCRIPTION
 .B substdio_get
