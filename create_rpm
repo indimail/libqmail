@@ -155,6 +155,8 @@ if [ " $key" = " Y" -o " $key" = " y" ] ; then
 	if [ $? -eq 0 ] ; then
 		/bin/rm /tmp/libqmail.spec
 		build_arch=`rpmbuild --showrc|grep "^build arch" | awk '{print $4}'`
+		echo $rpmbuild/RPMS/$build_arch/libqmail-"$version"-"$release".$dist.$build_arch.rpm
+		echo $rpmbuild/RPMS/$build_arch/libqmail-devel-"$version"-"$release".$dist.$build_arch.rpm
 		rpm --addsign $rpmbuild/RPMS/$build_arch/libqmail-"$version"-"$release".$dist.$build_arch.rpm
 		rpm --addsign $rpmbuild/RPMS/$build_arch/libqmail-devel-"$version"-"$release".$dist.$build_arch.rpm
 		echo -n "RPM lint for libqmail-"$version"-"$release" (Y/N) - "
