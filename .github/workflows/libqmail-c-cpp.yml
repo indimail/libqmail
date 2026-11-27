@@ -5,6 +5,7 @@ on:
     paths:
       - '**'
       - .github/workflows/libqmail-c-cpp.yml
+      - '!**/create_rpm'
       - '!**/debian/*'
       - '!**/libqmail.spec.in'
       - '!**/doc/*'
