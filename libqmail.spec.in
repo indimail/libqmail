@@ -213,6 +213,7 @@ done
 %attr(644,root,root)                    %{_prefix}/include/qmail/str.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/subfd.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/subgetopt.h
+%attr(644,root,root)                    %{_prefix}/include/qmail/subscanf.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/substdio.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/taia.h
 %attr(644,root,root)                    %{_prefix}/include/qmail/tai.h

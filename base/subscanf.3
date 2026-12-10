@@ -1,0 +1,310 @@
+.TH SUBSCANF 3
+.SH NAME
+subscanf, vsubscanf \- formatted input from a substdio buffer
+.SH SYNTAX
+.B #include <stdarg.h>
+.br
+.B #include "substdio.h"
+.sp
+.B int subscanf(substdio *\fIs\fB, const char *\fIfmt\fB, ...);
+.br
+.B int vsubscanf(substdio *\fIs\fB, const char *\fIfmt\fB, va_list \fIap\fB);
+.SH DESCRIPTION
+.B subscanf
+reads input from the
+.B substdio
+buffer
+.IR s ,
+interprets it according to the format string
+.IR fmt ,
+and stores the converted values through the pointer arguments that follow
+.IR fmt .
+It is modeled on
+.BR scanf (3)
+but does not use the standard I/O library.
+All bytes are obtained with
+.BR substdio_get (3),
+so the underlying file descriptor is read through the
+.B op
+function of
+.IR s ,
+in blocks of the size of the buffer.
+
+.B vsubscanf
+is the same as
+.B subscanf
+except that the arguments are taken from the
+.B va_list
+.IR ap .
+.B vsubscanf
+does not call
+.BR va_end ;
+the caller must do so.
+.PP
+.B subscanf
+never reads more than one byte beyond the input it consumes,
+and it gives that byte back to
+.I s
+with
+.BR substdio_SEEK (s,\ -1).
+After
+.B subscanf
+returns, the next
+.B substdio_get
+(or the next
+.BR subscanf )
+sees the first byte that was not consumed.
+This holds for pipes and sockets as well as for files.
+.SH "FORMAT STRING"
+The format string is a sequence of directives, processed left to right.
+.TP
+.I white space
+Any run of white space in the format matches zero or more white-space bytes in the input.
+.TP
+.I ordinary byte
+Any byte other than white space or
+.B %
+must match the next input byte exactly.
+.TP
+.B %
+Introduces a conversion specification of the form
+.sp
+.RS
+.B %
+[\fB*\fR] [\fIwidth\fR] [\fImodifier\fR] \fIconversion\fR
+.RE
+.IP
+The optional
+.B *
+suppresses assignment: the input is consumed and converted,
+but nothing is stored, no pointer argument is used,
+and the conversion is not counted in the return value.
+The optional decimal
+.I width
+is the maximum number of bytes the conversion will consume.
+.SS "Length modifiers"
+.TP
+.B hh
+the argument is a pointer to
+.B char
+(integer conversions).
+.TP
+.B h
+.BR "short" .
+.TP
+.B l
+.B long
+for integer conversions,
+.B double
+for floating-point conversions.
+.TP
+.B ll
+.BR "long long" .
+.TP
+.B j
+.BR intmax_t " or " uintmax_t .
+.TP
+.B z
+.BR size_t .
+.TP
+.B t
+.BR ptrdiff_t .
+.TP
+.B L
+.B long double
+for floating-point conversions.
+It has no effect on integer conversions.
+.SS Conversions
+Unless noted, a conversion first skips leading white space in the input.
+.TP
+.BR d
+An optionally signed decimal integer.
+.TP
+.BR i
+An optionally signed integer whose base is determined by its prefix:
+.B 0x
+or
+.B 0X
+for hexadecimal, a leading
+.B 0
+for octal, otherwise decimal.
+.TP
+.BR u
+An unsigned decimal integer.
+(A leading sign is accepted and the result is negated modulo the type size, as with
+.BR strtoul (3).)
+.TP
+.BR o
+An unsigned octal integer.
+.TP
+.BR x ", " X
+An unsigned hexadecimal integer, with or without a leading
+.BR 0x .
+.TP
+.B p
+A hexadecimal integer, stored through a
+.B void **
+argument.
+.TP
+.BR f ", " e ", " g ", " E ", " G
+A floating-point number: an optional sign, digits with an optional decimal point,
+and an optional exponent.
+With no length modifier the argument is a
+.BR "float *" ;
+with
+.B l
+it is a
+.BR "double *" ;
+with
+.B L
+it is a
+.BR "long double *" .
+.TP
+.B s
+A sequence of non-white-space bytes.
+The argument must point to an array large enough for the bytes plus a terminating null byte,
+which is stored automatically.
+.TP
+.B c
+Exactly
+.I width
+bytes (default 1), including white space.
+.B c
+does not skip leading white space and does not append a null byte.
+.TP
+.BI [ set ]
+A non-empty sequence of bytes taken from
+.IR set ,
+with a terminating null byte stored.
+.I set
+extends to the closing
+.BR ] .
+If it begins with
+.B ^
+the set is complemented.
+A
+.B ]
+immediately after the opening
+.B [
+or
+.B [^
+is part of the set.
+A range
+.IB a - b
+includes every byte from
+.I a
+to
+.IR b .
+This conversion does not skip leading white space.
+.TP
+.B n
+Stores, through an
+.B int *
+(or the type selected by the length modifier),
+the number of bytes consumed from the input by this call so far.
+It consumes no input and is not counted in the return value.
+.TP
+.B %%
+Skips white space, then matches a literal
+.BR % .
+.PP
+Any other conversion character causes a matching failure.
+.SH "RETURN VALUE"
+.B subscanf
+returns the number of input items successfully assigned,
+which may be less than the number of conversions requested, or zero.
+Suppressed conversions and
+.B %n
+are not counted.
+.PP
+It returns \-1 if the input ended, or
+.BR substdio_get (3)
+reported an error, before the first conversion completed.
+If the input ends or an error occurs after at least one conversion,
+the number of assignments so far is returned.
+.PP
+Scanning stops at the first matching failure.
+The offending byte, if any, is left in the buffer.
+.PP
+.B subscanf
+does not distinguish end of input from a read error.
+When the cause matters, check
+.I errno
+(left as set by the
+.B op
+function) or examine the buffer state after the call.
+.SH "INTEGER OVERFLOW"
+Integer conversions do not have undefined behavior on overflow.
+Values that do not fit are clamped, in the manner of
+.BR strtoll (3)
+and
+.BR strtoull (3),
+before being converted to the destination type.
+Truncation to a narrower type (such as
+.BR short )
+follows the usual C conversion rules.
+.SH EXAMPLE
+.nf
+#include <unistd.h>
+#include "substdio.h"
+
+char inbuf[4096];
+substdio ssin = SUBSTDIO_FDBUF(read, 0, inbuf, sizeof inbuf);
+
+int main(void)
+{
+  int a; char name[32]; double x; unsigned long long h;
+
+  if (subscanf(&ssin, "%d %31s %lf %llx", &a, name, &x, &h) == 4) {
+    /* use a, name, x, h */
+  }
+  return 0;
+}
+.fi
+.SH RESTRICTIONS
+The buffer of
+.I s
+must be at least two bytes long.
+With a one-byte buffer
+.B substdio_get
+may read directly into the caller's memory and the lookahead byte cannot be returned.
+.PP
+Not supported:
+.BR %a ,
+.BR %A ,
+.BR %F ,
+hexadecimal floating-point numbers,
+.B inf
+and
+.BR nan ,
+positional arguments (\fB%1$d\fR),
+and the
+.B m
+and
+.B a
+allocation modifiers.
+.PP
+Floating-point tokens longer than 511 bytes are truncated before conversion.
+.PP
+A conversion into a
+.B %s
+or
+.BI [ set ]
+argument without a
+.I width
+does not bound the number of bytes stored.
+Always give a width one smaller than the array.
+.SH BUGS
+Only one byte of pushback is available.
+If a conversion fails partway through a token (for example
+.B 1e
+followed by a non-digit, or
+.B 0x
+followed by a non-hexadecimal byte),
+the bytes of the partial token before the offending byte are consumed and lost.
+.SH "SEE ALSO"
+substdio(3),
+substdio_get(3),
+scanf(3),
+strtod(3),
+strtol(3)

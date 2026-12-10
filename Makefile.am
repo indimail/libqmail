@@ -43,7 +43,7 @@ man_MANS = base/alloc.3 base/buffer.3 base/byte.3 base/caldate.3 base/caldate_mj
 	base/qsetpwent.3 base/qsnprintf.3 base/qtime.3 base/rewritehost.3 \
 	base/scan_double.3 base/scan_int.3 base/scan_long.3 base/scan_plusminus.3 \
 	base/scan_ulonglong.3 base/sgetopt.3 base/stralloc.3 base/subgetopt.3 \
-	base/subprintf.3 base/substdio.3 base/substdio_copy.3 \
+	base/subscanf.3 base/subprintf.3 base/substdio.3 base/substdio_copy.3 \
 	base/substdio_in.3 base/substdio_out.3 base/tai.3 base/tai_now.3 \
 	base/tai_pack.3 base/tai_unpack.3 base/tai_sub.3 base/tai_less.3 \
 	base/tai_approx.3 base/tai_add.3 base/taia.3 base/taia_addsec.3 \
@@ -92,7 +92,7 @@ include_HEADERS = base/alloc.h base/allwrite.h base/arc4random.h \
 	base/qgetpwgr.h base/qtime.h base/readclose.h base/replacestr.h \
 	base/rewritehost.h base/ripemd.h base/r_mkdir.h base/scan.h \
 	base/sconfig.h base/seek.h base/select.h base/setuserid.h base/sgetopt.h \
-	base/sha1.h base/sig.h base/sodium_random.h base/stralloc.h \
+	base/sha1.h base/sig.h base/sodium_random.h base/stralloc.h base/subscanf.h \
 	base/strerr.h base/str.h base/strmsg.h base/subfd.h base/subgetopt.h \
 	base/substdio.h base/taia.h base/tai.h base/tai2.h base/timeoutread.h \
 	base/timeoutwrite.h base/timestamp.h base/token822.h base/typesx.h \
@@ -154,7 +154,7 @@ COMMONSOURCES = base/alloc.c base/alloc_re.c base/allwrite.c base/arc4random.c \
 	base/str_cpy.c base/str_spn.c base/str_cspn.c base/str_diff.c \
 	base/str_diffn.c base/str_end.c base/strerr_die.c base/strerr_sys.c \
 	base/str_len.c base/strmsg_out.c base/str_rchr.c base/str_start.c \
-	base/str_str.c base/str_tok.c base/subfderr.c base/subfdin.c \
+	base/str_str.c base/str_tok.c base/subfderr.c base/subfdin.c base/subscanf.c \
 	base/subfdins.c base/subfdout.c base/subfdouts.c base/subgetopt.c \
 	base/substdi.c base/substdio.c base/substdio_copy.c base/substdo.c \
 	base/taia_add.c base/taia_addsec.c base/taia_approx.c base/taia_half.c \
